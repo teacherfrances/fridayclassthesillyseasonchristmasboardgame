@@ -75,16 +75,16 @@ h1,h2,h3,.head{font-family:var(--head);font-weight:700}
 .tok.now{animation:bob 1s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-6px)}}
 /* bottom */
-#turnbox{position:absolute;left:14px;top:478px;width:300px;height:230px;background:var(--redD);border:4px solid var(--ink);border-radius:20px;color:#fff;padding:10px 14px;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:5px 5px 0 var(--ink)}
+#turnbox{position:absolute;left:14px;top:478px;width:300px;height:230px;background:var(--redD);border:4px solid var(--ink);border-radius:20px;color:#fff;padding:8px 14px;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:5px 5px 0 var(--ink)}
 #turnbox .tt{font-size:17px;font-weight:700}
-#turnbox .team{font-family:var(--head);font-weight:700;font-size:27px;line-height:1.05;margin-top:1px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#turnbox .pl{font-size:20px;font-weight:700;margin-top:2px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:0 14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#dice{width:72px;height:72px;border-radius:50%;border:4px solid var(--ink);background:radial-gradient(circle at 34% 30%,#7FE0A0,var(--green) 52%,#0A5A30);color:#fff;font-family:var(--head);font-weight:700;font-size:40px;display:flex;align-items:center;justify-content:center;margin-top:26px;position:relative;text-shadow:0 2px 0 var(--ink)}
+#turnbox .team{font-family:var(--head);font-weight:700;font-size:27px;line-height:1.2;flex:none;margin-top:1px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#turnbox .pl{flex:none;line-height:1.25;font-size:20px;font-weight:700;margin-top:2px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:0 14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dice{flex:none;width:62px;height:62px;border-radius:50%;border:4px solid var(--ink);background:radial-gradient(circle at 34% 30%,#7FE0A0,var(--green) 52%,#0A5A30);color:#fff;font-family:var(--head);font-weight:700;font-size:36px;display:flex;align-items:center;justify-content:center;margin-top:22px;position:relative;text-shadow:0 2px 0 var(--ink)}
 #dice::before{content:"";position:absolute;top:-15px;left:50%;width:22px;height:13px;margin-left:-11px;background:var(--yellow);border:3px solid var(--ink);border-radius:4px}
 #dice::after{content:"";position:absolute;top:-26px;left:50%;width:12px;height:12px;margin-left:-6px;border:3px solid var(--ink);border-radius:50%}
 #dice.roll{animation:spin .7s ease-in-out}
 @keyframes spin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(200deg) scale(1.15)}100%{transform:rotate(360deg) scale(1)}}
-#rollBtn{margin-top:auto;background:var(--yellow);color:var(--ink);border:4px solid var(--ink);font-family:var(--head);font-weight:700;font-size:25px;padding:3px 26px;border-radius:999px}
+#rollBtn{flex:none;margin-top:auto;background:var(--yellow);color:var(--ink);border:4px solid var(--ink);font-family:var(--head);font-weight:700;font-size:25px;padding:3px 26px;border-radius:999px}
 #rollBtn:disabled{opacity:.45;cursor:default}
 #teams{position:absolute;left:330px;right:14px;top:478px;height:230px;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:9px}
 .tcard{background:#fff;border-radius:16px;padding:6px 11px;border:4px solid var(--ink);display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;gap:1px 8px;min-height:0}
@@ -154,6 +154,8 @@ h1,h2,h3,.head{font-family:var(--head);font-weight:700}
 .notes p{break-inside:avoid;margin-bottom:8px}
 .notes b{color:var(--greenD)}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent}button{touch-action:manipulation}
+/* no double-tap zoom anywhere, also inside scrolling areas; scrolling and pinch still work */
+*{touch-action:manipulation}
 </style>
 </head>
 <body>
